@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Estudio – Comunicación y Lenguaje 8º</title>
+<style>
+/* ============================================================
+   VARIABLES Y RESET GLOBAL
+   ============================================================ */
+:root {
+  --bg:        #f5f0eb;
+  --surface:   #faf7f4;
+  --card:      #ffffff;
+  --ink:       #1a1208;
+  --muted:     #6b5e4e;
+  --accent1:   #c0392b;   /* rojo Cid */
+  --accent2:   #2e6da4;   /* azul medieval */
+  --accent3:   #27ae60;   /* verde correcto */
+  --accent4:   #e67e22;   /* ámbar */
+  --border:    #ddd5c8;
+  --shadow:    0 2px 12px rgba(0,0,0,.08);
+  --radius:    12px;
+  --font-title:'Playfair Display', Georgia, serif;
+  --font-body: 'Source Serif 4', Georgia, serif;
+  --font-ui:   'DM Sans', system-ui, sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.7;
+}
+
+/* ── Google Fonts via @import (sans request to servers at runtime) ── */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&family=Source+Serif+4:wght@400;600&display=swap');
+
+/* ============================================================
+   UTILIDADES
+   ============================================================ */
+.visually-hidden{position:absolute;width:1px;height:1px;clip:rect(0 0 0 0);overflow:hidden}
+
+/* ============================================================
+   HEADER / HERO
+   ============================================================ */
+#hero{
+  background:linear-gradient(135deg,#1a1208 0%,#3d1f0a 60%,#6b2a1a 100%);
+  color:#faf7f4;
+  padding:3.5rem 1.5rem 4rem;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+#hero::before{
+  content:'';
+  position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+#hero h1{
+  font-family:var(--font-title);
+  font-size:clamp(2rem,5vw,3.5rem);
+  font-weight:900;
+  letter-spacing:-.02em;
+  line-height:1.1;
+  position:relative;
+}
+#hero h1 span{color:#e8c97a}
+#hero .sub{
+  font-family:var(--font-ui);
+  font-size:1rem;
+  opacity:.8;
+  margin-top:.6rem;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  position:relative;
+}
+#hero .meta{
+  font-family:var(--font-ui);
+  font-size:.9rem;
+  opacity:.65;
+  margin-top:1rem;
+  position:relative;
+}
+#hero .cta-row{
+  display:flex;
+  gap:1rem;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:2rem;
+  position:relative;
+}
+.btn{
+  font-family:var(--font-ui);
+  font-size:.95rem;
+  font-weight:600;
+  border:none;
+  border-radius:8px;
+  padding:.75rem 1.6rem;
+  cursor:pointer;
+  transition:transform .15s,box-shadow .15s,background .15s;
+  text-decoration:none;
+  display:inline-flex;align-items:center;gap:.4rem;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.btn-primary{background:#e8c97a;color:#1a1208}
+.btn-outline{background:transparent;color:#faf7f4;border:2px solid rgba(255,255,255,.4)}
+.btn-outline:hover{background:rgba(255,255,255,.1)}
+
+/* ============================================================
+   PROGRESS BAR
+   ============================================================ */
+#progress-bar-wrap{
+  background:var(--card);
+  border-bottom:1px solid var(--border);
+  padding:.6rem 1.5rem;
+  display:flex;align-items:center;gap:1rem;
+  position:sticky;top:0;z-index:100;
+  font-family:var(--font-ui);font-size:.85rem;color:var(--muted);
+}
+#progress-fill{
+  flex:1;height:8px;background:var(--border);border-radius:99px;overflow:hidden;
+}
+#progress-fill-inner{
+  height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent3));
+  border-radius:99px;width:0;transition:width .4s ease;
+}
+#progress-label{white-space:nowrap}
+
+/* ============================================================
+   TABLA DE CONTENIDOS
+   ============================================================ */
+#toc{
+  max-width:860px;margin:2.5rem auto;padding:0 1.5rem;
+}
+.toc-card{
+  background:var(--card);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:2rem;
+  border-left:5px solid var(--accent2);
+}
+.toc-card h2{font-family:var(--font-title);font-size:1.4rem;margin-bottom:1.2rem;color:var(--accent2)}
+.toc-list{list-style:none;display:grid;gap:.5rem}
+.toc-list li{counter-increment:toc-counter}
+.toc-list a{
+  font-family:var(--font-ui);font-size:.95rem;color:var(--ink);
+  text-decoration:none;display:flex;align-items:center;gap:.8rem;
+  padding:.5rem .8rem;border-radius:8px;
+  transition:background .15s,color .15s;
+}
+.toc-list a:hover{background:var(--bg);color:var(--accent2)}
+.toc-num{
+  background:var(--accent2);color:#fff;
+  width:1.7rem;height:1.7rem;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;font-weight:700;flex-shrink:0;
+}
+
+/* ============================================================
+   SECCIONES
+   ============================================================ */
+.section{
+  max-width:860px;margin:2rem auto;padding:0 1.5rem;
+}
+.section-header{
+  background:linear-gradient(135deg,var(--accent2),#1a4a7a);
+  color:#fff;border-radius:var(--radius) var(--radius) 0 0;
+  padding:1.4rem 1.8rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.section-num{
+  background:rgba(255,255,255,.2);
+  width:2.6rem;height:2.6rem;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-title);font-size:1.2rem;font-weight:700;flex-shrink:0;
+}
+.section-header h2{font-family:var(--font-title);font-size:1.4rem;font-weight:700}
+.section-header p{font-size:.85rem;opacity:.8;margin-top:.2rem;font-family:var(--font-ui)}
+.section-body{
+  background:var(--card);border-radius:0 0 var(--radius) var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;
+}
+
+/* sub-section accordions */
+.accordion-btn{
+  width:100%;background:var(--surface);border:none;border-bottom:1px solid var(--border);
+  padding:1rem 1.6rem;display:flex;align-items:center;justify-content:space-between;
+  font-family:var(--font-ui);font-size:1rem;font-weight:600;color:var(--ink);
+  cursor:pointer;text-align:left;
+  transition:background .15s;
+}
+.accordion-btn:hover{background:#ede7df}
+.accordion-btn .chevron{
+  transition:transform .3s;font-size:1.2rem;
+}
+.accordion-btn.open .chevron{transform:rotate(180deg)}
+.accordion-content{
+  display:none;padding:1.5rem 1.8rem;border-bottom:1px solid var(--border);
+}
+.accordion-content.open{display:block;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* tables */
+.styled-table{width:100%;border-collapse:collapse;font-family:var(--font-ui);font-size:.9rem;margin:1rem 0}
+.styled-table th{background:var(--accent2);color:#fff;padding:.6rem .9rem;text-align:left}
+.styled-table td{padding:.6rem .9rem;border-bottom:1px solid var(--border)}
+.styled-table tr:last-child td{border-bottom:none}
+.styled-table tr:nth-child(even) td{background:var(--bg)}
+
+/* highlight boxes */
+.concept-box{
+  background:linear-gradient(135deg,#eef4fb,#ddeaf5);
+  border-left:4px solid var(--accent2);
+  border-radius:0 8px 8px 0;
+  padding:1rem 1.2rem;margin:1rem 0;
+}
+.concept-box strong{color:var(--accent2)}
+.example-box{
+  background:linear-gradient(135deg,#fef9ec,#fdefd1);
+  border-left:4px solid var(--accent4);
+  border-radius:0 8px 8px 0;
+  padding:1rem 1.2rem;margin:.8rem 0;
+}
+.example-box strong{color:var(--accent4)}
+.tip-box{
+  background:linear-gradient(135deg,#eafaf1,#d5f5e3);
+  border-left:4px solid var(--accent3);
+  border-radius:0 8px 8px 0;
+  padding:1rem 1.2rem;margin:.8rem 0;
+  font-family:var(--font-ui);font-size:.9rem;
+}
+.tip-box strong{color:var(--accent3)}
+
+/* ============================================================
+   FLASHCARDS
+   ============================================================ */
+.flashcard-section{padding:1.5rem 1.8rem;border-bottom:1px solid var(--border)}
+.flashcard-section h3{font-family:var(--font-title);font-size:1.1rem;margin-bottom:1rem;color:var(--muted)}
+.fc-nav{display:flex;align-items:center;gap:.8rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.fc-nav .btn-sm{
+  font-family:var(--font-ui);font-size:.85rem;font-weight:600;
+  border:2px solid var(--border);background:transparent;color:var(--ink);
+  border-radius:8px;padding:.45rem 1rem;cursor:pointer;
+  transition:all .15s;
+}
+.fc-nav .btn-sm:hover{border-color:var(--accent2);color:var(--accent2)}
+.fc-counter{font-family:var(--font-ui);font-size:.85rem;color:var(--muted);margin-left:auto}
+
+.flashcard{
+  perspective:1000px;cursor:pointer;user-select:none;
+  height:180px;
+}
+.fc-inner{
+  width:100%;height:100%;position:relative;
+  transform-style:preserve-3d;
+  transition:transform .5s cubic-bezier(.4,0,.2,1);
+  border-radius:var(--radius);
+}
+.flashcard.flipped .fc-inner{transform:rotateY(180deg)}
+.fc-front,.fc-back{
+  position:absolute;inset:0;
+  backface-visibility:hidden;border-radius:var(--radius);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:1.5rem;text-align:center;
+}
+.fc-front{
+  background:linear-gradient(135deg,var(--accent2),#1a4a7a);
+  color:#fff;
+}
+.fc-back{
+  background:linear-gradient(135deg,var(--accent3),#1a6b40);
+  color:#fff;
+  transform:rotateY(180deg);
+}
+.fc-front p{font-family:var(--font-ui);font-weight:600;font-size:1rem;line-height:1.4}
+.fc-back p{font-family:var(--font-body);font-size:.95rem;line-height:1.5}
+.fc-hint{font-family:var(--font-ui);font-size:.75rem;opacity:.7;margin-top:.8rem}
+
+/* ============================================================
+   QUIZ
+   ============================================================ */
+.quiz-section{padding:1.5rem 1.8rem}
+.quiz-section h3{font-family:var(--font-title);font-size:1.2rem;margin-bottom:1.2rem}
+.quiz-q{margin-bottom:1.4rem;font-weight:600;font-family:var(--font-ui);font-size:.95rem}
+.quiz-opts{display:grid;gap:.5rem;margin-top:.6rem}
+.quiz-opt{
+  display:flex;align-items:center;gap:.8rem;
+  padding:.65rem 1rem;border-radius:8px;
+  border:2px solid var(--border);background:var(--surface);
+  cursor:pointer;font-family:var(--font-ui);font-size:.9rem;
+  transition:all .15s;text-align:left;width:100%;
+}
+.quiz-opt:hover:not(:disabled){border-color:var(--accent2);background:#eef4fb}
+.quiz-opt.correct{border-color:var(--accent3)!important;background:#eafaf1!important;color:#1a6b40}
+.quiz-opt.wrong{border-color:var(--accent1)!important;background:#fdf2f1!important;color:#8b1a1a}
+.quiz-opt:disabled{cursor:default}
+.quiz-opt .opt-letter{
+  width:1.6rem;height:1.6rem;border-radius:50%;
+  background:var(--border);display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:.75rem;flex-shrink:0;
+}
+.quiz-opt.correct .opt-letter{background:var(--accent3);color:#fff}
+.quiz-opt.wrong .opt-letter{background:var(--accent1);color:#fff}
+.quiz-feedback{
+  font-family:var(--font-ui);font-size:.85rem;margin-top:.5rem;
+  padding:.5rem .8rem;border-radius:6px;
+  display:none;
+}
+.quiz-feedback.show{display:block;animation:fadeIn .2s ease}
+.quiz-feedback.ok{background:#eafaf1;color:#1a6b40;border-left:3px solid var(--accent3)}
+.quiz-feedback.err{background:#fdf2f1;color:#8b1a1a;border-left:3px solid var(--accent1)}
+
+/* mini quiz results */
+.quiz-result{
+  display:none;background:var(--bg);border-radius:var(--radius);
+  padding:1.5rem;text-align:center;margin-top:1rem;
+  font-family:var(--font-ui);
+}
+.quiz-result.show{display:block;animation:fadeIn .3s ease}
+.quiz-result .score{font-size:2.5rem;font-weight:700;font-family:var(--font-title)}
+.quiz-result .score.high{color:var(--accent3)}
+.quiz-result .score.mid{color:var(--accent4)}
+.quiz-result .score.low{color:var(--accent1)}
+
+/* ============================================================
+   EXAM FINAL
+   ============================================================ */
+#exam{
+  max-width:860px;margin:2rem auto 3rem;padding:0 1.5rem;
+}
+.exam-card{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;
+}
+.exam-header{
+  background:linear-gradient(135deg,#3d1f0a,#6b2a1a);
+  color:#fff;padding:1.6rem 1.8rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.exam-header h2{font-family:var(--font-title);font-size:1.5rem}
+.exam-body{padding:1.8rem}
+.exam-q{
+  background:var(--surface);border-radius:10px;padding:1.2rem 1.5rem;
+  margin-bottom:1.4rem;border:1px solid var(--border);
+}
+.exam-q .q-num{
+  font-family:var(--font-ui);font-size:.8rem;font-weight:700;
+  color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.4rem;
+}
+.exam-q .q-text{font-weight:600;font-family:var(--font-ui);margin-bottom:.8rem}
+.exam-result-area{
+  display:none;background:var(--bg);border-radius:var(--radius);
+  padding:2rem;text-align:center;margin-top:1.5rem;
+}
+.exam-result-area.show{display:block;animation:fadeIn .4s ease}
+.big-score{font-size:4rem;font-weight:900;font-family:var(--font-title);line-height:1}
+.score-bar-wrap{background:var(--border);height:16px;border-radius:99px;overflow:hidden;margin:1rem 0}
+.score-bar-fill{height:100%;border-radius:99px;transition:width 1s ease .3s;background:var(--accent2)}
+.wrong-list{text-align:left;margin-top:1rem;font-family:var(--font-ui);font-size:.9rem}
+.wrong-item{
+  background:#fdf2f1;border-left:3px solid var(--accent1);
+  border-radius:0 6px 6px 0;padding:.6rem 1rem;margin:.4rem 0;
+}
+.right-item{
+  background:#eafaf1;border-left:3px solid var(--accent3);
+  border-radius:0 6px 6px 0;padding:.6rem 1rem;margin:.4rem 0;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{
+  text-align:center;padding:2rem 1.5rem 3rem;
+  font-family:var(--font-ui);font-size:.85rem;color:var(--muted);
+  border-top:1px solid var(--border);margin-top:1rem;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:600px){
+  .section-header{flex-direction:column;align-items:flex-start}
+  .fc-nav{gap:.5rem}
+  .flashcard{height:160px}
+  .fc-front p,.fc-back p{font-size:.9rem}
+  .exam-body{padding:1rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════ -->
+<header id="hero">
+  <h1>Guía de Estudio <span>Completa</span></h1>
+  <p class="sub">Comunicación y Lenguaje · 8º Grado</p>
+  <p class="meta">Estudiante: Sebastian Barrios &nbsp;|&nbsp; Marzo 2026</p>
+  <div class="cta-row">
+    <a href="#sec1" class="btn btn-primary">📖 Empezar a estudiar</a>
+    <a href="#exam" class="btn btn-outline">📝 Ir al Examen Final</a>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════════
+     BARRA DE PROGRESO
+══════════════════════════════════════════════ -->
+<div id="progress-bar-wrap" aria-hidden="true">
+  <span>Progreso:</span>
+  <div id="progress-fill"><div id="progress-fill-inner"></div></div>
+  <span id="progress-label">0 / 4 secciones completadas</span>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TABLA DE CONTENIDOS
+══════════════════════════════════════════════ -->
+<nav id="toc">
+  <div class="toc-card">
+    <h2>📚 Tabla de Contenidos</h2>
+    <ul class="toc-list" role="list">
+      <li><a href="#sec1"><span class="toc-num">1</span>Casos de Acentuación Especial</a></li>
+      <li><a href="#sec2"><span class="toc-num">2</span>Diptongos, Triptongos e Hiatos</a></li>
+      <li><a href="#sec3"><span class="toc-num">3</span>Las Palabras Nuevas</a></li>
+      <li><a href="#sec4"><span class="toc-num">4</span>La Literatura Medieval</a></li>
+      <li><a href="#exam"><span class="toc-num" style="background:var(--accent1)">✦</span>Examen Final (25 preguntas)</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════
+     SECCIÓN 1 – ACENTUACIÓN ESPECIAL
+══════════════════════════════════════════════ -->
+<section class="section" id="sec1" data-section="1">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div>
+      <h2>Casos de Acentuación Especial</h2>
+      <p>Tilde diacrítica · Palabras compuestas · Mayúsculas · Préstamos</p>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <!-- 1.1 Tilde diacrítica -->
+    <button class="accordion-btn" onclick="toggleAcc(this)">
+      1.1 La Tilde Diacrítica <span class="chevron">▾</span>
+    </button>
+    <div class="accordion-content">
+      <div class="concept-box">
+        <strong>🔑 Concepto clave:</strong> La tilde diacrítica diferencia palabras que tienen
+        la misma forma pero distintas categorías gramaticales.
+      </div>
+      <table class="styled-table">
+        <thead><tr><th>Sin tilde</th><th>Con tilde</th><th>Categoría gramatical</th></tr></thead>
+        <tbody>
+          <tr><td>de (preposición)</td><td><strong>dé</strong> (verbo dar)</td><td>preposición / verbo</td></tr>
+          <tr><td>el (artículo)</td><td><strong>él</strong> (pronombre)</td><td>artículo / pronombre</td></tr>
+          <tr><td>mi (posesivo)</td><td><strong>mí</strong> (pronombre)</td><td>det. posesivo / pronombre</td></tr>
+          <tr><td>tu (posesivo)</td><td><strong>tú</strong> (pronombre)</td><td>det. posesivo / pronombre</td></tr>
+          <tr><td>se (pronombre)</td><td><strong>sé</strong> (saber/ser)</td><td>pronombre / verbo</td></tr>
+          <tr><td>si (conjunción)</td><td><strong>sí</strong> (afirmación)</td><td>conjunción / adverbio</td></tr>
+          <tr><td>te (pronombre)</td><td><strong>té</strong> (bebida)</td><td>pronombre / sustantivo</td></tr>
+          <tr><td>mas (conjunción)</td><td><strong>más</strong> (cantidad)</td><td>conjunción / adverbio</td></tr>
+          <tr><td>aun (= incluso)</td><td><strong>aún</strong> (= todavía)</td><td>conjunción / adverbio</td></tr>
+        </tbody>
+      </table>
+      <div class="tip-box">
+        <strong>💡 Truco mnemotécnico:</strong> La palabra <em>CON tilde</em> suele ser más
+        "fuerte" (verbo, pronombre, adverbio). La palabra <em>SIN tilde</em> suele ser más
+        "débil" (preposición, conjunción, determinante).
+      </div>
+    </div>
+
+    <!-- 1.2 Palabras compuestas -->
+    <button class="accordion-btn" onclick="toggleAcc(this)">
+      1.2 Palabras Compuestas <span class="chevron">▾</span>
+    </button>
+    <div class="accordion-content">
+      <div class="concept-box">
+        <strong>🔑 Regla:</strong> Las palabras compuestas siguen reglas específicas según su formación.
+      </div>
+      <div class="example-box">
+        <strong>📌 Sin guion:</strong> Siguen reglas generales de acentuación.<br>
+        décimo + séptimo = <strong>decimoséptimo</strong> (esdrújula → lleva tilde)
+      </div>
+      <div class="example-box">
+        <strong>📌 Adverbios en -mente:</strong> Conservan la tilde del adjetivo original.<br>
+        fácil → <strong>fácilmente</strong> ✔ &nbsp;|&nbsp; feliz → <strong>felizmente</strong> (sin tilde)
+      </div>
+      <div class="example-box">
+        <strong>📌 Verbos + pronombres enclíticos:</strong><br>
+        coge + lo = <strong>cógelo</strong> &nbsp;|&nbsp; di + me + lo = <strong>dímelo</strong>
+      </div>
+    </div>
+
+    <!-- 1.3 Mayúsculas y préstamos -->
+    <button class="accordion-btn" onclick="toggleAcc(this)">
+      1.3 Mayúsculas y Préstamos <span class="chevron">▾</span>
+    </button>
+    <div class="accordion-content">
+      <div class="concept-box">
+        <strong>🔑 Mayúsculas:</strong> ¡SÍ se acentúan! Ejemplos: <strong>ÁVILA, CÓRDOBA, ÁFRICA</strong>
+      </div>
+      <div class="concept-box" style="border-color:var(--accent4);background:linear-gradient(135deg,#fef9ec,#fdefd1)">
+        <strong style="color:var(--accent4)">🔑 Préstamos:</strong> Los extranjerismos adaptados al castellano se acentúan
+        según las reglas generales. Ej: <strong>kárate, fútbol, menú</strong>
+      </div>
+    </div>
+
+    <!-- Flashcards Tema 1 -->
+    <div class="flashcard-section">
+      <h3>🃏 Flashcards – Acentuación Especial</h3>
+      <div id="fc1" data-cards='[
+        {"q":"¿Qué es la tilde diacrítica?","a":"La tilde que diferencia palabras de igual forma pero distintas categorías gramaticales."},
+        {"q":"Diferencia entre «mas» y «más»","a":"«mas» = conjunción (equivale a «pero») · «más» = adverbio de cantidad"},
+        {"q":"¿Cómo se acentúan los adverbios terminados en -mente?","a":"Conservan la tilde del adjetivo original. Ej: fácil → fácilmente"},
+        {"q":"¿Las mayúsculas llevan tilde?","a":"¡Sí! Si las reglas lo establecen. Ejemplos: ÁVILA, CÓRDOBA"},
+        {"q":"Diferencia entre «aun» y «aún»","a":"«aun» (sin tilde) = incluso · «aún» (con tilde) = todavía"},
+        {"q":"Verbos con pronombres enclíticos: coge + lo = ?","a":"cógelo (esdrújula → lleva tilde)"}
+      ]'></div>
+    </div>
+
+    <!-- Mini quiz Tema 1 -->
+    <div class="quiz-section" id="qz1-wrap">
+      <h3>✏️ Mini Quiz – Acentuación</h3>
+      <div id="qz1"></div>
+      <div id="res1" class="quiz-result"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SECCIÓN 2 – DIPTONGOS, TRIPTONGOS E HIATOS
+══════════════════════════════════════════════ -->
+<section class="section" id="sec2" data-section="2">
+  <div class="section-header" style="background:linear-gradient(135deg,#1a5c3a,#0d3d25)">
+    <div class="section-num">2</div>
+    <div>
+      <h2>Diptongos, Triptongos e Hiatos</h2>
+      <p>Combinaciones vocálicas y reglas de acentuación</p>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <button class="accordion-btn" onclick="toggleAcc(this)">
+      2.1 Diptongos <span class="chevron">▾</span>
+    </button>
+    <div class="accordion-content">
+      <div class="concept-box">
+        <strong>🔑 Definición:</strong> Unión de <em>dos vocales en una misma sílaba</em>.
+      </div>
+      <p style="margin:.5rem 0;font-family:var(--font-ui);font-size:.9rem">Se forman con:</p>
+      <ul style="font-family:var(--font-ui);font-size:.9rem;padding-left:1.2rem;margin:.4rem 0 .8rem">
+        <li>Vocal abierta (a,e,o) + vocal cerrada átona (i,u) → <em>sociedad, aire, jaula</em></li>
+        <li>Vocal cerrada átona + vocal abierta → <em>ciudad, cuento, fuego</em></li>
+        <li>Dos vocales cerradas → <em>viuda, cuidar</em></li>
+      </ul>
+      <div class="example-box">
+        <strong>📌 Acentuación:</strong> Reglas generales. La tilde recae en la vocal <strong>abierta</strong>.<br>
+        ven-<strong>ció</strong> · náu-ti-co · des-<strong>truí</strong>
+      </div>
+    </div>
+
+    <button class="accordion-btn" onclick="toggleAcc(this)">
+      2.2 Triptongos <span class="chevron">▾</span>
+    </button>
+    <div class="accordion-content">
+      <div class="concept-box">
+        <strong>🔑 Definición:</strong> Unión de <em>tres vocales en una sola sílaba</em>.<br>
+        Fórmula: <strong>cerrada + abierta + cerrada</strong>
+      </div>
+      <div class="example-box">
+        <strong>📌 Ejemplos:</strong> <em>buey, a-pa-ci-<strong>guáis</strong>, a-li-<strong>viéis</strong></em><br>
+        La tilde va <strong>siempre en la vocal abierta del centro</strong>.
+      </div>
+    </div>
+
+    <button class="accordion-btn" onclick="toggleAcc(this)">
+      2.3 Hiatos <span class="chevron">▾</span>
+    </button>
+    <div class="accordion-content">
+      <div class="concept-box">
+        <strong>🔑 Definición:</strong> Dos vocales seguidas que se pronuncian en <em>sílabas distintas</em>.
+      </div>
+      <table class="styled-table">
+        <thead><tr><th>Tipo</th><th>Regla</th><th>Ejemplo</th></tr></thead>
+        <tbody>
+          <tr><td>Abierta + Abierta</td><td>Reglas generales</td><td>o-<strong>cé</strong>-a-no, fa-ra-<strong>ón</strong></td></tr>
+          <tr><td>Cerrada tónica + Abierta</td><td><strong>SIEMPRE lleva tilde en la cerrada</strong></td><td>Ma-<strong>rí</strong>-a, ba-<strong>úl</strong>, pa-<strong>ís</strong></td></tr>
+        </tbody>
+      </table>
+      <div class="tip-box">
+        <strong>💡 Recuerda:</strong> La «h» intercalada NO impide el hiato: mo-ho, bú-ho, re-ír
+      </div>
+    </div>
+
+    <!-- Tabla resumen -->
+    <button class="accordion-btn" onclick="toggleAcc(this)">
+      📊 Tabla Resumen Comparativa <span class="chevron">▾</span>
+    </button>
+    <div class="accordion-content">
+      <table class="styled-table">
+        <thead><tr><th>Estructura</th><th>Regla de acentuación</th><th>Ejemplo</th></tr></thead>
+        <tbody>
+          <tr><td>Diptongo</td><td>Reglas generales, tilde en abierta</td><td>ven-ció</td></tr>
+          <tr><td>Triptongo</td><td>Tilde siempre en vocal abierta central</td><td>a-pa-ci-guáis</td></tr>
+          <tr><td>Hiato (abierta + abierta)</td><td>Reglas generales</td><td>o-cé-a-no</td></tr>
+          <tr><td>Hiato (cerrada tónica)</td><td>Siempre tilde en cerrada</td><td>Ma-rí-a</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Flashcards -->
+    <div class="flashcard-section">
+      <h3>🃏 Flashcards – Diptongos, Triptongos e Hiatos</h3>
+      <div id="fc2" data-cards='[
+        {"q":"¿Qué es un diptongo?","a":"Unión de dos vocales en una misma sílaba. Ej: ciu-dad, siem-pre"},
+        {"q":"¿Qué es un triptongo?","a":"Unión de tres vocales en una misma sílaba. Fórmula: cerrada + abierta + cerrada"},
+        {"q":"¿Dónde va la tilde en los triptongos?","a":"SIEMPRE en la vocal abierta del centro. Ej: a-pa-ci-guáis"},
+        {"q":"¿Qué es un hiato?","a":"Dos vocales seguidas pronunciadas en sílabas distintas. Ej: Ma-rí-a, pa-ís"},
+        {"q":"Hiato con vocal cerrada tónica: ¿lleva tilde?","a":"Sí, SIEMPRE, sin importar las reglas generales. Ej: ba-úl, re-ír"},
+        {"q":"¿La «h» intercalada impide el hiato?","a":"No. Ejemplo: mo-ho, bú-ho forman hiatos igualmente"}
+      ]'></div>
+    </div>
+
+    <!-- Mini quiz Tema 2 -->
+    <div class="quiz-section" id="qz2-wrap">
+      <h3>✏️ Mini Quiz – Diptongos, Triptongos e Hiatos</h3>
+      <div id="qz2"></div>
+      <div id="res2" class="quiz-result"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SECCIÓN 3 – LAS PALABRAS NUEVAS
+══════════════════════════════════════════════ -->
+<section class="section" id="sec3" data-section="3">
+  <div class="section-header" style="background:linear-gradient(135deg,#5c3a1a,#3d1f0a)">
+    <div class="section-num">3</div>
+    <div>
+      <h2>Las Palabras Nuevas</h2>
+      <p>Derivación · Composición · Extranjerismos · Préstamos · Calcos</p>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <button class="accordion-btn" onclick="toggleAcc(this)">
+      3.1 Procedimientos Morfológicos <span class="chevron">▾</span>
+    </button>
+    <div class="accordion-content">
+      <div class="concept-box">
+        <strong>🔑 Derivación:</strong> Añadir afijos (prefijos/sufijos) a una raíz.<br>
+        Prefijación: des + empleo = <strong>desempleo</strong><br>
+        Sufijación: emple + ado = <strong>empleado</strong><br>
+        Parasíntesis (prefijo + raíz + sufijo): en + botell + ar = <strong>embotellar</strong>
+      </div>
+      <div class="concept-box" style="border-color:var(--accent4);background:linear-gradient(135deg,#fef9ec,#fdefd1)">
+        <strong style="color:var(--accent4)">🔑 Composición:</strong> Dos o más palabras forman una tercera.<br>
+        lava + vajillas = <strong>lavavajillas</strong> · arco + iris = <strong>arcoíris</strong>
+      </div>
+      <div class="concept-box" style="border-color:var(--accent1);background:linear-gradient(135deg,#fdf2f1,#f9e0de)">
+        <strong style="color:var(--accent1)">🔑 Siglas y Acrónimos:</strong><br>
+        <strong>DNI</strong> (Documento Nacional de Identidad)<br>
+        <strong>láser</strong> (Light Amplification by Stimulated Emission of Radiation)<br>
+        <strong>RAE</strong> (Real Academia Española)
+      </div>
+    </div>
+
+    <button class="accordion-btn" onclick="toggleAcc(this)">
+      3.2 Extranjerismos vs Préstamos <span class="chevron">▾</span>
+    </button>
+    <div class="accordion-content">
+      <table class="styled-table">
+        <thead><tr><th></th><th>Extranjerismo</th><th>Préstamo Lingüístico</th></tr></thead>
+        <tbody>
+          <tr><td>Adaptación</td><td>❌ No adaptado</td><td>✅ Adaptado por la RAE</td></tr>
+          <tr><td>En el diccionario</td><td>En cursiva</td><td>Entrada propia</td></tr>
+          <tr><td>Fonética/Ortografía</td><td>Sin modificar</td><td>Modificada</td></tr>
+          <tr><td>¿Necesario?</td><td>No (ya existe equiv.)</td><td>Sí (no había término)</td></tr>
+          <tr><td>Ejemplo</td><td><em>hobby</em> → afición</td><td><em>football</em> → fútbol</td></tr>
+        </tbody>
+      </table>
+      <div class="tip-box" style="margin-top:1rem">
+        <strong>💡 Tipos de préstamos:</strong><br>
+        • <strong>Léxico:</strong> toma forma + significado del extranjerismo adaptado. Ej: <em>yogourt</em> → yogur<br>
+        • <strong>Semántico:</strong> solo toma el significado. Ej: <em>mouse</em> → ratón (informático)
+      </div>
+    </div>
+
+    <button class="accordion-btn" onclick="toggleAcc(this)">
+      3.3 Calco Lingüístico <span class="chevron">▾</span>
+    </button>
+    <div class="accordion-content">
+      <div class="concept-box">
+        <strong>🔑 Definición:</strong> Traducción literal de otra lengua que mantiene el significado original.
+        Evita el extranjerismo y enriquece el idioma.
+      </div>
+      <table class="styled-table">
+        <thead><tr><th>Original</th><th>Calco lingüístico</th></tr></thead>
+        <tbody>
+          <tr><td>weekend (inglés)</td><td>fin de semana</td></tr>
+          <tr><td>acid rain (inglés)</td><td>lluvia ácida</td></tr>
+          <tr><td>science fiction</td><td>ciencia ficción</td></tr>
+          <tr><td>skyscraper</td><td>rascacielos</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Flashcards -->
+    <div class="flashcard-section">
+      <h3>🃏 Flashcards – Palabras Nuevas</h3>
+      <div id="fc3" data-cards='[
+        {"q":"¿Qué es la derivación?","a":"Añadir afijos a una raíz. Ej: des + empleo = desempleo"},
+        {"q":"¿Qué es la parasíntesis?","a":"Añadir SIMULTÁNEAMENTE prefijo y sufijo a la raíz. Ej: en + botell + ar = embotellar"},
+        {"q":"¿Qué es la composición?","a":"Dos o más palabras forman una tercera. Ej: lava + vajillas = lavavajillas"},
+        {"q":"¿Qué es un extranjerismo?","a":"Palabra NO adaptada al castellano, innecesaria. Ej: hobby (= afición)"},
+        {"q":"¿Qué es un préstamo lingüístico?","a":"Palabra adaptada y admitida por la RAE. Necesaria. Ej: fútbol"},
+        {"q":"¿Qué es un calco lingüístico?","a":"Traducción literal que mantiene el significado. Ej: weekend → fin de semana"},
+        {"q":"Diferencia préstamo léxico / semántico","a":"Léxico: toma forma y significado (yogur). Semántico: solo toma el significado (ratón = mouse)"}
+      ]'></div>
+    </div>
+
+    <!-- Mini quiz -->
+    <div class="quiz-section" id="qz3-wrap">
+      <h3>✏️ Mini Quiz – Palabras Nuevas</h3>
+      <div id="qz3"></div>
+      <div id="res3" class="quiz-result"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SECCIÓN 4 – LITERATURA MEDIEVAL
+══════════════════════════════════════════════ -->
+<section class="section" id="sec4" data-section="4">
+  <div class="section-header" style="background:linear-gradient(135deg,#4a1a5c,#2d0d3d)">
+    <div class="section-num">4</div>
+    <div>
+      <h2>La Literatura Medieval</h2>
+      <p>Jarchas · Cantigas · Villancicos · Épica · Romances</p>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <button class="accordion-btn" onclick="toggleAcc(this)">
+      4.1 Características Generales <span class="chevron">▾</span>
+    </button>
+    <div class="accordion-content">
+      <div class="concept-box">
+        <strong>🔑 Contexto:</strong> Edad Media (476 d.C. – 1492 d.C.)
+      </div>
+      <ul style="font-family:var(--font-ui);font-size:.9rem;padding-left:1.2rem;line-height:2">
+        <li><strong>Transmisión oral:</strong> las obras se recitaban y cantaban</li>
+        <li><strong>Autor anónimo:</strong> la mayoría no tienen autor conocido</li>
+        <li><strong>Función didáctica:</strong> transmitir valores cristianos</li>
+        <li><strong>Teocentrismo:</strong> Dios como centro de todo</li>
+        <li><strong>Sociedad estamental:</strong> estructura social fija</li>
+      </ul>
+      <table class="styled-table" style="margin-top:1rem">
+        <thead><tr><th>Literatura Popular</th><th>Literatura Culta</th></tr></thead>
+        <tbody>
+          <tr><td>Anónima, oral</td><td>Autor conocido, manuscrita</td></tr>
+          <tr><td>Para el pueblo</td><td>Para la corte (nobleza)</td></tr>
+          <tr><td>Entretener y transmitir valores</td><td>Educar y deleitar a la nobleza</td></tr>
+          <tr><td>Jarchas, cantigas, villancicos</td><td>Mester de clerecía</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <button class="accordion-btn" onclick="toggleAcc(this)">
+      4.2 La Lírica Popular: Jarchas, Cantigas y Villancicos <span class="chevron">▾</span>
+    </button>
+    <div class="accordion-content">
+      <div class="concept-box">
+        <strong>🔑 Jarchas (s. XI):</strong> Primeras manifestaciones poéticas peninsulares.
+        En lengua mozárabe. Finalizan las <em>moaxajas</em>. Tema: amor, muchacha que lamenta
+        ausencia del amado (<em>habib</em>).
+      </div>
+      <div class="example-box">
+        <strong>Ejemplo de jarcha:</strong><br>
+        <em>¡Tanto amare, tanto amare, / habib, tanto amare! / Enfermeron olios nidios / e dolen tan male.</em>
+      </div>
+      <div class="concept-box" style="margin-top:1rem">
+        <strong>🔑 Cantigas (s. XIII, galaico-portugués):</strong><br>
+        • De <strong>amor</strong>: caballero lamenta indiferencia de su amada<br>
+        • De <strong>amigo</strong>: muchacha lamenta ausencia del amado (con naturaleza)<br>
+        • De <strong>escarnio</strong>: satíricas y burlescas
+      </div>
+      <div class="concept-box" style="border-color:var(--accent4);background:linear-gradient(135deg,#fef9ec,#fdefd1)">
+        <strong style="color:var(--accent4)">🔑 Villancicos:</strong> Composiciones castellanas orales (fijadas en el s. XV).<br>
+        Estructura: <strong>Estribillo</strong> (2-4 versos que se repiten) + <strong>Mudanza</strong> + <strong>Verso de vuelta</strong>
+      </div>
+    </div>
+
+    <button class="accordion-btn" onclick="toggleAcc(this)">
+      4.3 La Épica: Cantares de Gesta y El Mio Cid <span class="chevron">▾</span>
+    </button>
+    <div class="accordion-content">
+      <div class="concept-box">
+        <strong>🔑 Mester de Juglaría:</strong> Los <em>juglares</em> recorrían pueblos recitando
+        cantares de gesta con acompañamiento musical.
+      </div>
+      <div class="concept-box" style="border-color:var(--accent1);background:linear-gradient(135deg,#fdf2f1,#f9e0de)">
+        <strong style="color:var(--accent1)">🔑 Cantares de Gesta:</strong> Narraciones extensas en verso sobre hazañas heroicas.<br>
+        • Contenido histórico + legendario<br>
+        • Versos de 14-16 sílabas con hemistiquios<br>
+        • Rima asonante · Transmisión oral
+      </div>
+      <div class="example-box" style="margin-top:1rem">
+        <strong>📌 El Cantar de Mio Cid – Datos clave:</strong><br>
+        Autor: anónimo · Copiado en 1207 por Per Abbat · 3.730 versos<br>
+        Protagonista: Rodrigo Díaz de Vivar (el Cid Campeador)<br>
+        Tema: Recuperación del honor perdido tras el destierro<br><br>
+        <strong>3 Cantares:</strong><br>
+        1. <strong>Destierro</strong> → El Cid es desterrado por Alfonso VI; conquista territorios<br>
+        2. <strong>Bodas</strong> → Perdón real; reunión familiar; boda de sus hijas<br>
+        3. <strong>Afrenta de Corpes</strong> → Infantes agreden a las hijas; juicio y nuevo matrimonio
+      </div>
+      <div class="tip-box">
+        <strong>💡 Recursos del Cantar:</strong><br>
+        • <strong>Epítetos épicos:</strong> "El que en buena hora ciñó espada"<br>
+        • <strong>Fórmulas épicas:</strong> para facilitar memorización<br>
+        • Exclamaciones · Repeticiones · Estilo directo y sencillo
+      </div>
+    </div>
+
+    <button class="accordion-btn" onclick="toggleAcc(this)">
+      4.4 Los Romances <span class="chevron">▾</span>
+    </button>
+    <div class="accordion-content">
+      <div class="concept-box">
+        <strong>🔑 Origen:</strong> Fragmentación de los cantares de gesta (s. XIV).<br>
+        Cada hemistiquio del cantar → 1 verso octosílabo del romance.
+      </div>
+      <table class="styled-table">
+        <thead><tr><th>Cantar de Gesta</th><th>Romance</th></tr></thead>
+        <tbody>
+          <tr><td>Verso de 14-16 sílabas</td><td>Verso de 8 sílabas</td></tr>
+          <tr><td>Rima asonante en toda la tirada</td><td>Rima asonante en versos pares</td></tr>
+        </tbody>
+      </table>
+      <div class="example-box" style="margin-top:1rem">
+        <strong>📌 Tipos:</strong><br>
+        • <strong>Históricos:</strong> sucesos reales (ciclo del Cid, don Rodrigo, Bernardo del Carpio…)<br>
+        • <strong>Novelescos:</strong> asuntos inventados, sentimientos, elementos fantásticos
+      </div>
+      <div class="tip-box">
+        <strong>💡 Características:</strong> carácter oral · fragmentarismo ·
+        sencillez · versos octosílabos · rima asonante en pares
+      </div>
+    </div>
+
+    <!-- Flashcards -->
+    <div class="flashcard-section">
+      <h3>🃏 Flashcards – Literatura Medieval</h3>
+      <div id="fc4" data-cards='[
+        {"q":"¿Qué son las jarchas?","a":"Primeras manifestaciones poéticas peninsulares (s. XI) en mozárabe. Finalizan las moaxajas. Tema amoroso."},
+        {"q":"¿Cuáles son los tres tipos de cantigas?","a":"De amor (caballero lamenta indiferencia), de amigo (muchacha lamenta ausencia), de escarnio (satíricas)"},
+        {"q":"¿Qué es el mester de juglaría?","a":"Oficio de los juglares que recorrían los pueblos recitando cantares de gesta con música."},
+        {"q":"¿Qué es un cantar de gesta?","a":"Extensa narración en verso, anónima, sobre hazañas heroicas con base histórica. Transmitida por juglares."},
+        {"q":"¿Cuál es la primera gran obra de la literatura castellana?","a":"El Cantar de Mio Cid, con 3.730 versos. Copiado en 1207 por Per Abbat."},
+        {"q":"¿Cuáles son los tres cantares del Mio Cid?","a":"1. Destierro  2. Bodas  3. Afrenta de Corpes"},
+        {"q":"¿Qué es un epíteto épico?","a":"Adjetivo o frase repetida para ensalzar al héroe. Ej: «El que en buena hora ciñó espada»"},
+        {"q":"¿Cómo nacieron los romances?","a":"De la fragmentación de los cantares de gesta (s. XIV). Cada hemistiquio = 1 verso de 8 sílabas."},
+        {"q":"Diferencia literatura popular vs culta medieval","a":"Popular: anónima, oral, para el pueblo. Culta: autor conocido, manuscrita, para la corte."}
+      ]'></div>
+    </div>
+
+    <!-- Mini quiz -->
+    <div class="quiz-section" id="qz4-wrap">
+      <h3>✏️ Mini Quiz – Literatura Medieval</h3>
+      <div id="qz4"></div>
+      <div id="res4" class="quiz-result"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     EXAMEN FINAL
+══════════════════════════════════════════════ -->
+<section id="exam">
+  <div class="exam-card">
+    <div class="exam-header">
+      <div style="font-size:2rem">📜</div>
+      <div>
+        <h2>Cuestionario Final</h2>
+        <p style="font-family:var(--font-ui);font-size:.9rem;opacity:.75;margin-top:.2rem">25 preguntas · Todos los temas · Autocorregible</p>
+      </div>
+    </div>
+    <div class="exam-body">
+      <div id="exam-questions"></div>
+      <div style="text-align:center;margin-top:1.5rem">
+        <button class="btn btn-primary" id="btn-submit-exam" onclick="submitExam()" style="font-size:1rem;padding:.85rem 2rem">
+          ✅ Corregir Examen
+        </button>
+        <button class="btn btn-outline" id="btn-reset-exam" onclick="resetExam()" style="font-size:1rem;padding:.85rem 2rem;margin-left:.8rem;background:var(--muted);color:#fff;display:none">
+          🔄 Repetir Examen
+        </button>
+      </div>
+      <div id="exam-result" class="exam-result-area"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Guía de Estudio Interactiva · Comunicación y Lenguaje 8º Grado · Sebastian Barrios · Marzo 2026</p>
+  <p style="margin-top:.3rem;font-size:.8rem">Consejo: repite los quizzes hasta que obtengas 100% en cada sección 🎯</p>
+</footer>
+
+<!-- ══════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════ -->
+<script>
+/* ============================================================
+   1. ACORDEONES
+   ============================================================ */
+function toggleAcc(btn) {
+  const content = btn.nextElementSibling;
+  const isOpen  = btn.classList.contains('open');
+  btn.classList.toggle('open', !isOpen);
+  content.classList.toggle('open', !isOpen);
+  updateProgress();
+}
+
+/* ============================================================
+   2. PROGRESO (cuenta secciones con al menos un acordeón abierto)
+   ============================================================ */
+function updateProgress() {
+  const total = 4;
+  let done = 0;
+  document.querySelectorAll('[data-section]').forEach(sec => {
+    if (sec.querySelector('.accordion-content.open')) done++;
+  });
+  const pct = Math.round((done/total)*100);
+  document.getElementById('progress-fill-inner').style.width = pct+'%';
+  document.getElementById('progress-label').textContent = done+' / '+total+' secciones completadas';
+}
+
+/* ============================================================
+   3. FLASHCARDS
+   ============================================================ */
+function buildFlashcards(containerId) {
+  const wrap  = document.getElementById(containerId);
+  if (!wrap) return;
+  const cards = JSON.parse(wrap.dataset.cards);
+  let idx = 0;
+
+  function render() {
+    wrap.innerHTML = `
+      <div class="fc-nav">
+        <button class="btn-sm" onclick="fcPrev_${containerId}()">← Anterior</button>
+        <button class="btn-sm" onclick="fcNext_${containerId}()">Siguiente →</button>
+        <button class="btn-sm" onclick="fcShuffle_${containerId}()">🔀 Mezclar</button>
+        <span class="fc-counter">${idx+1} / ${cards.length}</span>
+      </div>
+      <div class="flashcard" id="${containerId}-card" onclick="flipCard('${containerId}-card')">
+        <div class="fc-inner">
+          <div class="fc-front">
+            <p>${cards[idx].q}</p>
+            <span class="fc-hint">Toca para ver la respuesta</span>
+          </div>
+          <div class="fc-back">
+            <p>${cards[idx].a}</p>
+            <span class="fc-hint">Toca para volver a la pregunta</span>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  // Assign navigation functions to window scope
+  window[`fcPrev_${containerId}`] = function() {
+    idx = (idx - 1 + cards.length) % cards.length;
+    render();
+  };
+  window[`fcNext_${containerId}`] = function() {
+    idx = (idx + 1) % cards.length;
+    render();
+  };
+  window[`fcShuffle_${containerId}`] = function() {
+    for (let i = cards.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [cards[i], cards[j]] = [cards[j], cards[i]];
+    }
+    idx = 0;
+    render();
+  };
+
+  render();
+}
+
+function flipCard(id) {
+  document.getElementById(id).classList.toggle('flipped');
+}
+
+/* ============================================================
+   4. MINI QUIZZES (per-section)
+   ============================================================ */
+const miniQuizzes = {
+  qz1: [
+    { q:"¿Cuál es la función de la tilde diacrítica?",
+      opts:["Acentuar esdrújulas","Diferenciar palabras iguales con distinta categoría gramatical","Acentuar mayúsculas","Señalar vocales abiertas"],
+      ans:1 },
+    { q:"«fácilmente» lleva tilde porque…",
+      opts:["Es esdrújula","El adjetivo «fácil» ya la llevaba","Es aguda","Las palabras en -mente siempre la llevan"],
+      ans:1 },
+    { q:"¿Qué significa «aún» (con tilde)?",
+      opts:["Incluso","Pero","Todavía","Aunque"],
+      ans:2 },
+    { q:"La palabra «él» (con tilde) es:",
+      opts:["Artículo","Preposición","Pronombre personal","Conjunción"],
+      ans:2 },
+  ],
+  qz2: [
+    { q:"Un diptongo es la unión de dos vocales en…",
+      opts:["Sílabas distintas","La misma sílaba","Una sola vocal","Tres sílabas"],
+      ans:1 },
+    { q:"«Ma-rí-a» es un ejemplo de:",
+      opts:["Diptongo","Triptongo","Hiato con vocal cerrada tónica","Hiato con dos abiertas"],
+      ans:2 },
+    { q:"En los triptongos, ¿dónde va la tilde?",
+      opts:["Primera vocal","Última vocal","Vocal abierta del centro","Vocal cerrada"],
+      ans:2 },
+    { q:"¿La «h» intercalada impide el hiato?",
+      opts:["Sí, siempre","No, nunca","Solo a veces","Solo en vocales cerradas"],
+      ans:1 },
+  ],
+  qz3: [
+    { q:"La parasíntesis consiste en:",
+      opts:["Añadir solo un prefijo","Añadir solo un sufijo","Unir dos palabras","Añadir prefijo y sufijo simultáneamente"],
+      ans:3 },
+    { q:"¿Cuál es un extranjerismo?",
+      opts:["fútbol","yogur","hobby","kárate"],
+      ans:2 },
+    { q:"«Fin de semana» (de «weekend») es un ejemplo de:",
+      opts:["Extranjerismo","Préstamo léxico","Calco lingüístico","Sigla"],
+      ans:2 },
+    { q:"Un préstamo semántico adopta de la lengua extranjera:",
+      opts:["Solo la forma","Solo el significado","Forma y significado","Ni forma ni significado"],
+      ans:1 },
+  ],
+  qz4: [
+    { q:"¿Qué son las jarchas?",
+      opts:["Cantares de gesta","Primeras poesías en mozárabe (s. XI)","Romances octosílabos","Canciones castellanas del s. XV"],
+      ans:1 },
+    { q:"La cantiga de amigo trata sobre:",
+      opts:["Burlas y sátiras","Un caballero que lamenta indiferencia","Una muchacha que lamenta la ausencia del amado","Hazañas heroicas"],
+      ans:2 },
+    { q:"¿Cuál es el tema principal del Cantar de Mio Cid?",
+      opts:["La conquista de América","La reconquista de Toledo","La recuperación del honor tras el destierro","El amor cortés"],
+      ans:2 },
+    { q:"Los romances nacieron de:",
+      opts:["Traducciones del latín","La fragmentación de los cantares de gesta","Poemas árabes","La literatura francesa"],
+      ans:1 },
+  ]
+};
+
+function buildMiniQuiz(qzId) {
+  const questions = miniQuizzes[qzId];
+  const container = document.getElementById(qzId);
+  const resultDiv = document.getElementById('res'+qzId.replace('qz',''));
+  const letters   = ['A','B','C','D'];
+  let answered    = 0;
+  let correct     = 0;
+
+  questions.forEach((qData, qi) => {
+    const qDiv = document.createElement('div');
+    qDiv.className = 'quiz-q';
+    qDiv.innerHTML = `<div style="margin-bottom:.4rem">${qi+1}. ${qData.q}</div>
+      <div class="quiz-opts" id="${qzId}-opts-${qi}"></div>
+      <div class="quiz-feedback" id="${qzId}-fb-${qi}"></div>`;
+    container.appendChild(qDiv);
+
+    const optsDiv = document.getElementById(`${qzId}-opts-${qi}`);
+    qData.opts.forEach((opt, oi) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-opt';
+      btn.innerHTML = `<span class="opt-letter">${letters[oi]}</span> ${opt}`;
+      btn.onclick = () => checkAnswer(qzId, qi, oi, qData.ans, btn);
+      optsDiv.appendChild(btn);
+    });
+  });
+
+  function checkAnswer(qzId, qi, chosen, correct_idx, btn) {
+    const allOpts = document.querySelectorAll(`#${qzId}-opts-${qi} .quiz-opt`);
+    allOpts.forEach(b => { b.disabled = true; });
+    const fb = document.getElementById(`${qzId}-fb-${qi}`);
+
+    if (chosen === correct_idx) {
+      btn.classList.add('correct');
+      fb.className = 'quiz-feedback show ok';
+      fb.textContent = '✅ ¡Correcto!';
+      correct++;
+    } else {
+      btn.classList.add('wrong');
+      allOpts[correct_idx].classList.add('correct');
+      fb.className = 'quiz-feedback show err';
+      fb.textContent = '❌ Incorrecto. La respuesta correcta es: ' + questions[qi].opts[correct_idx];
+    }
+
+    answered++;
+    if (answered === questions.length) showMiniResult(qzId.replace('qz',''), correct, questions.length);
+  }
+}
+
+function showMiniResult(num, corr, total) {
+  const div = document.getElementById('res'+num);
+  const pct = Math.round((corr/total)*100);
+  let cls = pct >= 80 ? 'high' : pct >= 50 ? 'mid' : 'low';
+  let msg = pct === 100 ? '¡Perfecto! 🏆' : pct >= 80 ? '¡Muy bien! 🎉' : pct >= 50 ? 'Sigue practicando 💪' : 'Repasa el tema 📖';
+  div.innerHTML = `<div class="score ${cls}">${corr}/${total}</div>
+    <div style="font-family:var(--font-ui);font-size:.95rem;margin-top:.3rem">${msg} (${pct}%)</div>
+    <button class="btn btn-outline" style="margin-top:.8rem;background:var(--accent2);color:#fff"
+      onclick="resetMiniQuiz('qz${num}', 'res${num}', this)">🔄 Repetir</button>`;
+  div.className = 'quiz-result show';
+}
+
+function resetMiniQuiz(qzId, resId, btn) {
+  document.getElementById(qzId).innerHTML = '';
+  document.getElementById(resId).className = 'quiz-result';
+  buildMiniQuiz(qzId);
+}
+
+/* ============================================================
+   5. EXAMEN FINAL (25 preguntas)
+   ============================================================ */
+const examData = [
+  // Tema 1
+  { q:"La tilde diacrítica se usa para:", opts:["Diferenciar agudas de llanas","Diferenciar palabras iguales con distinta categoría gramatical","Acentuar monosílabos siempre","Identificar esdrújulas"], ans:1 },
+  { q:"¿Cuál de estas opciones está correctamente escrita?", opts:["Entre tu y el","Entre tú y el","Entre tu y él","Entre tú y él"], ans:3 },
+  { q:"Los adverbios en -mente:", opts:["Nunca llevan tilde","Siempre llevan tilde","Conservan la tilde del adjetivo original","Solo la llevan si son agudos"], ans:2 },
+  { q:"¿Cómo se escribe correctamente? coge + lo =", opts:["cogelo","cógelo","cogélo","cógélo"], ans:1 },
+  { q:"La palabra ÁVILA (en mayúsculas):", opts:["No lleva tilde porque es mayúscula","Lleva tilde porque es esdrújula","Solo lleva tilde en minúsculas","Las mayúsculas nunca se acentúan"], ans:1 },
+  // Tema 2
+  { q:"Un diptongo es:", opts:["Dos vocales en sílabas distintas","Tres vocales en la misma sílaba","Dos vocales en la misma sílaba","Una vocal cerrada tónica"], ans:2 },
+  { q:"En los triptongos, la tilde va en:", opts:["La primera vocal","La última vocal","La vocal cerrada","La vocal abierta del centro"], ans:3 },
+  { q:"«Ma-rí-a» contiene:", opts:["Un diptongo","Un triptongo","Un hiato con vocal cerrada tónica","Un hiato con dos abiertas"], ans:2 },
+  { q:"¿La «h» intercalada impide la formación de hiatos?", opts:["Sí, siempre","No, nunca impide hiatos","Solo en vocales abiertas","Depende de la posición"], ans:1 },
+  { q:"«ba-úl» lleva tilde porque:", opts:["Es esdrújula","Es aguda terminada en -l","Tiene hiato con vocal cerrada tónica","Es una excepción"], ans:2 },
+  // Tema 3
+  { q:"La derivación consiste en:", opts:["Unir dos palabras","Añadir afijos a una raíz","Formar siglas","Tomar palabras de otros idiomas"], ans:1 },
+  { q:"La parasíntesis es:", opts:["Añadir solo prefijo","Añadir solo sufijo","Añadir prefijo y sufijo simultáneamente","Unir dos palabras completas"], ans:2 },
+  { q:"Un extranjerismo es:", opts:["Una palabra adaptada a la RAE","Una palabra no adaptada e innecesaria","Un sinónimo de préstamo","Una sigla internacional"], ans:1 },
+  { q:"La palabra «fútbol» es:", opts:["Un extranjerismo","Un préstamo lingüístico","Un calco lingüístico","Una derivación"], ans:1 },
+  { q:"Un calco lingüístico es:", opts:["Copia exacta de una palabra extranjera","Traducción literal que mantiene el significado","Una sigla","Sinónimo de extranjerismo"], ans:1 },
+  // Tema 4
+  { q:"Las características de la literatura medieval son:", opts:["Escrita, autor conocido, entretenimiento","Oral, anónima, función didáctica","Impresa, culta, científica","Moderna, individual, comercial"], ans:1 },
+  { q:"Las jarchas son:", opts:["Poemas en latín del s. V","Primeras poesías peninsulares en mozárabe (s. XI)","Canciones castellanas del s. XV","Relatos épicos franceses"], ans:1 },
+  { q:"Una cantiga de amigo se caracteriza por:", opts:["Un caballero lamenta indiferencia","Una muchacha lamenta ausencia del amado","Tiene intención satírica","Narra hazañas heroicas"], ans:1 },
+  { q:"El mester de juglaría es:", opts:["Oficio de escribas","Oficio de juglares que recitaban gestas","Escuela de poetas cultos","Taller de copistas"], ans:1 },
+  { q:"El Cantar de Mio Cid trata sobre:", opts:["La conquista de América","La recuperación del honor del Cid tras el destierro","Las Cruzadas","La vida de los santos"], ans:1 },
+  { q:"El protagonista del Cantar de Mio Cid es:", opts:["Alfonso VI","Los infantes de Carrión","Rodrigo Díaz de Vivar","Fernán González"], ans:2 },
+  { q:"Un epíteto épico es:", opts:["Una métrica especial","Un tipo de rima","Un adjetivo repetido para ensalzar al héroe","Una figura retórica compleja"], ans:2 },
+  { q:"Los romances se originaron de:", opts:["Traducciones del latín","La fragmentación de cantares de gesta","Poemas árabes","La literatura francesa"], ans:1 },
+  { q:"La métrica de los romances es:", opts:["Versos de 14 sílabas","Versos de 8 sílabas, rima asonante en pares","Versos libres","Versos de 11 sílabas, rima consonante"], ans:1 },
+  { q:"El fragmentarismo en los romances significa:", opts:["Están en fragmentos de papel","Se centran en un momento, a veces sin final","Son muy largos","Tienen muchas partes distintas"], ans:1 },
+];
+
+const letters = ['a','b','c','d'];
+
+function buildExam() {
+  const wrap = document.getElementById('exam-questions');
+  wrap.innerHTML = '';
+  examData.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'exam-q';
+    div.id = `eq-${i}`;
+    let optsHTML = q.opts.map((opt, oi) =>
+      `<button class="quiz-opt" id="eq-${i}-opt-${oi}" onclick="selectExamOpt(${i},${oi})">
+        <span class="opt-letter">${letters[oi]}</span>${opt}
+      </button>`
+    ).join('');
+    div.innerHTML = `<div class="q-num">Pregunta ${i+1} de ${examData.length}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="quiz-opts">${optsHTML}</div>`;
+    wrap.appendChild(div);
+  });
+}
+
+// Track selections
+let examSelections = new Array(examData.length).fill(null);
+
+function selectExamOpt(qi, oi) {
+  // Deselect previous
+  examData[qi].opts.forEach((_, idx) => {
+    const btn = document.getElementById(`eq-${qi}-opt-${idx}`);
+    btn.style.borderColor = '';
+    btn.style.background  = '';
+    btn.style.color       = '';
+  });
+  // Select new
+  const btn = document.getElementById(`eq-${qi}-opt-${oi}`);
+  btn.style.borderColor = 'var(--accent2)';
+  btn.style.background  = '#eef4fb';
+  btn.style.color       = 'var(--accent2)';
+  examSelections[qi] = oi;
+}
+
+function submitExam() {
+  // Check all answered
+  const unanswered = examSelections.filter(s => s === null).length;
+  if (unanswered > 0) {
+    alert(`⚠️ Faltan ${unanswered} pregunta(s) por responder.`);
+    return;
+  }
+  // Disable all buttons & mark
+  let score = 0;
+  const wrongItems = [];
+  const rightItems = [];
+
+  examData.forEach((q, i) => {
+    q.opts.forEach((_, oi) => {
+      const btn = document.getElementById(`eq-${i}-opt-${oi}`);
+      btn.disabled = true;
+      btn.style.borderColor = '';
+      btn.style.background  = '';
+      btn.style.color       = '';
+    });
+    const chosen  = examSelections[i];
+    const correct = q.ans;
+    const cBtn = document.getElementById(`eq-${i}-opt-${correct}`);
+    const sBtn = document.getElementById(`eq-${i}-opt-${chosen}`);
+    cBtn.classList.add('correct');
+    if (chosen === correct) {
+      score++;
+      rightItems.push(`<div class="right-item">✅ P${i+1}: ${q.q}</div>`);
+    } else {
+      sBtn.classList.add('wrong');
+      wrongItems.push(`<div class="wrong-item">❌ P${i+1}: ${q.q}<br>
+        Tu respuesta: <em>${q.opts[chosen]}</em><br>
+        Correcta: <strong>${q.opts[correct]}</strong></div>`);
+    }
+  });
+
+  const pct   = Math.round((score/examData.length)*100);
+  const grade = pct >= 90 ? '¡Excelente! 🏆' : pct >= 75 ? '¡Muy bien! 🎉' : pct >= 60 ? 'Aprobado 💪' : 'Necesitas repasar más 📖';
+  let colFill = pct >= 75 ? 'var(--accent3)' : pct >= 60 ? 'var(--accent4)' : 'var(--accent1)';
+
+  const result = document.getElementById('exam-result');
+  result.innerHTML = `
+    <div class="big-score" style="color:${colFill}">${score}/${examData.length}</div>
+    <div style="font-family:var(--font-ui);font-size:1.1rem;margin-top:.4rem">${grade} — ${pct}%</div>
+    <div class="score-bar-wrap"><div class="score-bar-fill" style="width:0;background:${colFill}" id="sbar"></div></div>
+    <div class="wrong-list">
+      ${wrongItems.length > 0 ? '<h4 style="font-family:var(--font-ui);margin-bottom:.5rem">Preguntas incorrectas:</h4>' + wrongItems.join('') : '<p style="color:var(--accent3);font-weight:600;font-family:var(--font-ui)">✅ ¡Todas correctas!</p>'}
+    </div>`;
+  result.className = 'exam-result-area show';
+  setTimeout(() => {
+    document.getElementById('sbar').style.width = pct+'%';
+  }, 100);
+
+  document.getElementById('btn-submit-exam').style.display = 'none';
+  document.getElementById('btn-reset-exam').style.display  = 'inline-flex';
+  result.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function resetExam() {
+  examSelections = new Array(examData.length).fill(null);
+  document.getElementById('exam-result').className = 'exam-result-area';
+  document.getElementById('btn-submit-exam').style.display = 'inline-flex';
+  document.getElementById('btn-reset-exam').style.display  = 'none';
+  buildExam();
+  document.getElementById('exam').scrollIntoView({behavior:'smooth'});
+}
+
+/* ============================================================
+   6. INICIALIZACIÓN
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  // Flashcards
+  ['fc1','fc2','fc3','fc4'].forEach(id => buildFlashcards(id));
+  // Mini quizzes
+  ['qz1','qz2','qz3','qz4'].forEach(id => buildMiniQuiz(id));
+  // Exam
+  buildExam();
+});
+</script>
+</body>
+</html>
